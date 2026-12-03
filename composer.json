@@ -1,0 +1,57 @@
+{
+    "name": "simonet85/laravel-saspay",
+    "description": "Laravel package for the SasPay API: mobile money and card payments, payouts, wallet and signed webhooks.",
+    "keywords": [
+        "laravel",
+        "saspay",
+        "payment",
+        "mobile-money",
+        "payment-gateway",
+        "webhook"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Simonet",
+            "email": "christian.85@live.fr"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/http": "^10.0|^11.0|^12.0",
+        "illuminate/database": "^10.0|^11.0|^12.0",
+        "illuminate/cache": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^10.5|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Simonet85\\LaravelSasPay\\": "src/",
+            "Simonet85\\LaravelSasPay\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Simonet85\\LaravelSasPay\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Simonet85\\LaravelSasPay\\SasPayServiceProvider"
+            ],
+            "aliases": {
+                "SasPay": "Simonet85\\LaravelSasPay\\Facades\\SasPay"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
