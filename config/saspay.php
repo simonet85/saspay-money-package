@@ -76,6 +76,7 @@ return [
     'routes' => [
         'enabled' => filter_var(env('SASPAY_ROUTES_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
         'prefix' => env('SASPAY_ROUTE_PREFIX', 'api/saspay'),
+        'path' => env('SASPAY_ROUTE_PATH', 'webhook'),
         'middleware' => ['api'],
         'throttle' => env('SASPAY_WEBHOOK_THROTTLE', '120,1'),
     ],

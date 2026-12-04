@@ -49,7 +49,7 @@ SASPAY_WEBHOOK_SECRET=
 ```
 
 Optional keys: `SASPAY_BASE_URL` (custom endpoint), `SASPAY_TIMEOUT`,
-`SASPAY_RETRY_TIMES`, `SASPAY_ROUTE_PREFIX`, `SASPAY_WEBHOOK_TOLERANCE`,
+`SASPAY_RETRY_TIMES`, `SASPAY_ROUTE_PREFIX`, `SASPAY_ROUTE_PATH`, `SASPAY_WEBHOOK_TOLERANCE`,
 `SASPAY_WEBHOOK_DEDUPE`, `SASPAY_VERIFY_BEFORE_DELIVER`, `SASPAY_DB_CONNECTION`.
 See `config/saspay.php` for the full list and their defaults.
 
@@ -98,8 +98,9 @@ SasPay::softpay($payload, 'order-1042-attempt-1');
 
 ## Webhooks
 
-The package registers `POST {prefix}/webhook` (default `POST /api/saspay/webhook`,
-outside the `web` middleware group so CSRF does not apply). Configure that URL in the
+The package registers `POST {prefix}/{path}` (default `POST /api/saspay/webhook`,
+outside the `web` middleware group so CSRF does not apply). Override `prefix` and
+`path` with `SASPAY_ROUTE_PREFIX` / `SASPAY_ROUTE_PATH`. Configure that URL in the
 SasPay dashboard — webhook creation and secret rotation are dashboard-only.
 
 Each delivery is verified before the body is decoded or trusted:
